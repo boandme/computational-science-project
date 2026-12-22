@@ -15,7 +15,7 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "..", "data", 
             continue
         if v > 0:
             by[r["date"][:10]].append(v)
-    series = [[k, round(sum(v) / len(v), 4)] for k, v in sorted(by.items())]
+    series = [[k, float(f"{sum(v) / len(v):.5g}")] for k, v in sorted(by.items())]
     m = d["meta"] or {}
     county = (m.get("county_names") or "").replace(",", " & ")
     st = STATES.get(m.get("wwtp_jurisdiction"), m.get("wwtp_jurisdiction"))

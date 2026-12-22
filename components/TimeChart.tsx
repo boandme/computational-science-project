@@ -23,7 +23,9 @@ export function TimeChart({
   title,
   yMin: yMinIn,
   yMax: yMaxIn,
+  compact = false,
 }: {
+  compact?: boolean;
   series: Series[];
   log?: boolean;
   refLine?: { y: number; label: string };
@@ -34,7 +36,7 @@ export function TimeChart({
   yMin?: number;
   yMax?: number;
 }) {
-  const W = 1000;
+  const W = compact ? 620 : 1000;
   const H = height;
   const M = { l: 58, r: 14, t: 14, b: 34 };
   const all = series.flatMap((s) => [...s.points.map((p) => p.t), ...(s.band?.map((b) => b.t) ?? [])]);
@@ -123,7 +125,7 @@ export function TimeChart({
         {refLine && (
           <g>
             <line x1={M.l} x2={W - M.r} y1={sy(refLine.y)} y2={sy(refLine.y)} stroke="#10222b" strokeDasharray="5 4" strokeWidth="1.3" />
-            <text x={M.l + 6} y={sy(refLine.y) - 6} fontSize="12" fill="#10222b" fontWeight="600">{refLine.label}</text>
+            <text x={W - M.r - 6} y={sy(refLine.y) + 16} textAnchor="end" fontSize="12" fill="#10222b" fontWeight="600">{refLine.label}</text>
           </g>
         )}
         {series.map((s) => s.band && <path key={s.label + "b"} d={bandPath(s.band)} fill={s.color} opacity="0.16" />)}

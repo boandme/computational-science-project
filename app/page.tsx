@@ -29,7 +29,7 @@ export default function Home() {
         <h2 className="text-2xl font-semibold tracking-tight">The pipeline</h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-4">
           {[
-            ["Smooth", "Robust LOESS on log concentration, with a window that widens when sampling is sparse."],
+            ["Smooth", "Robust LOESS on log concentration, with a window of at least four weeks that widens when sampling is sparse."],
             ["Deconvolve", "Richardson–Lucy (EM) with a light smoothing step, against an infection-to-shedding kernel: incubation plus faecal shedding."],
             ["Estimate Rₑ", "Renewal equation with a gamma generation interval. Scale-free, so it doesn't need to know how much each person sheds."],
             ["Quantify doubt", "Block bootstrap of residuals, a provisional zone at the right edge, and a kernel/interval sensitivity check."],

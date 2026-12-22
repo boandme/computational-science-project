@@ -27,8 +27,9 @@ export default function Method() {
       <h2 className="mt-10 text-xl font-semibold">2. Smoothing</h2>
       <p className="mt-2">
         Log concentrations are smoothed with local linear regression (LOESS, tricube weights) with one bisquare robustness pass to down-weight
-        outliers. Huisman et al. used a 21-day window for near-daily data. For plants sampled twice a week the window widens so that each fit
-        holds about 12 samples (up to 8 weeks); in the validation lab this halved the error in Rₑ at 2 samples/week.
+        outliers. Huisman et al. used a 21-day window. Real plant data is noisier than daily lab series, so SewerSignal uses at least a
+        28-day window, widened so that each fit holds about 16 samples when sampling is sparse (up to 8 weeks). Wider windows trade
+        responsiveness for stability; the validation lab shows the trade-off.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold">3. Deconvolution</h2>

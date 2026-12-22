@@ -211,13 +211,13 @@ interface Core {
 }
 
 /**
- * LOESS half-window: 10.5 days (the 21-day window of Huisman et al.) for near-daily sampling, widened so
- * that each window holds about 12 samples when sampling is sparser, up to 28 days.
+ * LOESS half-window: at least 14 days (a 28-day window, a little wider than Huisman et al.'s 21 days), widened
+ * so that each window holds about 16 samples when sampling is sparser, up to 28 days.
  */
 export function halfWindow(xs: number[]): number {
   const span = Math.max(1, Math.max(...xs) - Math.min(...xs));
   const density = xs.length / span;
-  return Math.min(28, Math.max(10.5, 6 / density));
+  return Math.min(28, Math.max(14, 8 / density));
 }
 
 function core(xs: number[], logs: number[], d0: number, d1: number, K: number[], w: number[], init?: number[]): Core {

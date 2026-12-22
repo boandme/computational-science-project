@@ -21,7 +21,8 @@ export function HeroDemo() {
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{r.site.label} · real NWSS data</p>
       <TimeChart
         title="Reconstructed infections and wastewater signal"
-        height={250}
+        height={300}
+        compact
         yLabel="index (peak = 100)"
         shadeFrom={prov ? T(prov.date) : undefined}
         series={[
