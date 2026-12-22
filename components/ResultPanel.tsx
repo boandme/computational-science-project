@@ -80,7 +80,10 @@ export function ResultPanel({ r, truth }: { r: AnalyzeResult; truth?: { date: st
       </section>
       <section className="card p-4 sm:p-5" aria-labelledby="r-h">
         <h3 id="r-h" className="font-semibold">3 · Is it growing? Effective reproduction number</h3>
-        <p className="text-sm text-muted">Above 1 means each infection leads to more than one new infection.</p>
+        <p className="text-sm text-muted">
+          Above 1 means each infection leads to more than one new infection. Rₑ measures relative growth, so when infections are low and flat,
+          small bumps still move it by ±0.2. Look for sustained runs above or below 1 rather than single peaks.
+        </p>
         <TimeChart title="Effective reproduction number" series={rs} yLabel="Rₑ" refLine={{ y: 1, label: "Rₑ = 1" }} shadeFrom={shadeFrom} height={260} />
       </section>
       {r.sensitivity.length > 0 && (
