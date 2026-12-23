@@ -1,6 +1,6 @@
 # SewerSignal
 
-**Live site: https://boandme.github.io/computational-science-project/**
+**Live site: https://boandme.github.io/sewersignal/**
 
 Turns SARS-CoV-2 wastewater concentrations into a reconstructed infection curve and the effective reproduction number Rₑ:
 robust LOESS smoothing, Richardson–Lucy (EMS) deconvolution of an infection-to-shedding kernel, renewal-equation Rₑ,

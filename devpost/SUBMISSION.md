@@ -75,5 +75,5 @@ The data is public and aggregated at treatment-plant level, with no personal inf
 Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Python, Vitest, Playwright, GitHub Pages
 
 # Links
-- GitHub: https://github.com/boandme/computational-science-project
-- Website: https://boandme.github.io/computational-science-project/
+- GitHub: https://github.com/boandme/sewersignal
+- Website: https://boandme.github.io/sewersignal/
