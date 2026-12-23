@@ -2,7 +2,7 @@
 SewerSignal
 
 # Tagline
-Turns SARS-CoV-2 wastewater measurements from real US treatment plants into when people were infected and whether spread was growing, with uncertainty and a lab that checks the method against known answers.
+Turns SARS-CoV-2 wastewater data from real US treatment plants into when people were infected and whether spread was growing, with a lab that checks the method against known answers.
 
 # About the project
 
