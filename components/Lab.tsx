@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import { useEffect, useMemo, useState } from "react";
 import { ResultPanel } from "./ResultPanel";
 import type { AnalyzeResult, AnalyzeError } from "@/lib/pipeline";
@@ -26,7 +27,7 @@ export function Lab() {
   useEffect(() => {
     const ctrl = new AbortController();
     setLoading(true);
-    fetch("/api/simulate", {
+    apiFetch("/api/simulate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ segments: PRESETS[preset].segments, noiseSD: noise, samplesPerWeek: spw, seed, truthShedding: "benefield", assumedShedding: mis ? "han" : "benefield" }),

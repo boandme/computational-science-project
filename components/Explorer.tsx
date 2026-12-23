@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import { useEffect, useState } from "react";
 import { ResultPanel, Verdict } from "./ResultPanel";
 import type { AnalyzeError, AnalyzeResult } from "@/lib/pipeline";
@@ -26,7 +27,7 @@ export function Explorer({ initial }: { initial?: string }) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    fetch("/api/sites").then((r) => r.json()).then((d) => setSites(d.sites));
+    apiFetch("/api/sites").then((r) => r.json()).then((d) => setSites(d.sites));
   }, []);
   const info = sites.find((s) => s.id === site);
   const end = to || info?.last || "";
@@ -37,7 +38,7 @@ export function Explorer({ initial }: { initial?: string }) {
     setLoading(true);
     const endD = new Date((to || info.last) + "T00:00:00Z");
     const from = new Date(endD.getTime() - months * 30.4 * 86400000).toISOString().slice(0, 10);
-    fetch("/api/analyze", {
+    apiFetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ siteId: site, from, to: to || undefined, shedding, generation }),

@@ -26,7 +26,7 @@ But a concentration answers neither question a health department or a school act
 5. **Uncertainty.** A block bootstrap of residuals re-runs the whole pipeline 40 times. Infection days whose shedding has not yet fully arrived in the sewer are marked provisional (coverage < 75%) or hidden (< 30%).
 
 ## How we built it
-I built it as a Next.js (App Router, TypeScript) app with Tailwind CSS. All the numerical work is my own TypeScript with no maths libraries: a Lanczos log-gamma and incomplete-gamma CDF to discretise the kernels, LOESS with binary-searched windows, Richardson–Lucy/EMS, the renewal estimator, a seeded PRNG and the bootstrap. It runs in server API routes: `/api/analyze` (a plant or uploaded series), `/api/sites` and `/api/simulate`. A full analysis with 40 bootstrap refits and the four-way sensitivity check takes about 0.3 seconds. The charts are custom SVG.
+I built it as a Next.js (App Router, TypeScript) app with Tailwind CSS. All the numerical work is custom TypeScript with no maths libraries: a Lanczos log-gamma and incomplete-gamma CDF to discretise the kernels, LOESS with binary-searched windows, Richardson–Lucy/EMS, the renewal estimator, a seeded PRNG and the bootstrap. It lives in three API route handlers: `/api/analyze` (a plant or uploaded series), `/api/sites` and `/api/simulate`. The live site is a static build on GitHub Pages that runs them in the browser. A full analysis with 40 bootstrap refits and the four-way sensitivity check takes about 0.3 seconds. The charts are custom SVG.
 
 The data comes from CDC's public NWSS SARS-CoV-2 concentration dataset on data.cdc.gov (g653-rqe2, archived September 2025), with site metadata from dataset 2ew6-ywp6. A Python script downloads and rebuilds the bundled subset, so it is reproducible.
 
@@ -62,7 +62,7 @@ There are 11 automated tests (Vitest). The gamma CDF is checked against closed f
 - Teaching inverse problems and epidemic modelling with real data and a lab where the answer is known.
 
 # Technologies used
-Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Python (data preparation), Vitest, Playwright, Vercel, CDC NWSS open data (Socrata API)
+Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Python (data preparation), Vitest, Playwright, GitHub Pages, CDC NWSS open data (Socrata API)
 
 # References and data
 1. Huisman JS, Scire J, Caduff L, Fernandez-Cassi X, Ganesanandamoorthy P, Kull A, Scheidegger A, Stachler E, Boehm AB, Hughes B, et al. Wastewater-based estimation of the effective reproductive number of SARS-CoV-2. Environ Health Perspect. 2022;130(5):057011. https://pmc.ncbi.nlm.nih.gov/articles/PMC9135136
@@ -72,8 +72,8 @@ Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Python (data preparation
 The data is public and aggregated at treatment-plant level, with no personal information. SewerSignal is an independent tool, not a CDC product.
 
 # Built with
-Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Python, Vitest, Playwright, Vercel
+Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Python, Vitest, Playwright, GitHub Pages
 
 # Links
 - GitHub: https://github.com/boandme/computational-science-project
-- Website: PENDING_DEPLOY
+- Website: https://boandme.github.io/computational-science-project/

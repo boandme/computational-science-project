@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api-client";
 import { useState } from "react";
 import { ResultPanel, Verdict } from "./ResultPanel";
 import type { AnalyzeError, AnalyzeResult } from "@/lib/pipeline";
@@ -15,7 +16,7 @@ export function Upload() {
       setRes({ ok: false, error: "Need at least 12 valid rows of date,concentration." });
       return;
     }
-    const r = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ series: rows, from: rows[0][0] }) });
+    const r = await apiFetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ series: rows, from: rows[0][0] }) });
     setRes(await r.json());
   };
   return (
@@ -37,7 +38,7 @@ export function Upload() {
           </label>
           {note && <span className="text-sm text-muted" role="status">{note}</span>}
         </div>
-        <p className="text-xs text-muted">The data is sent to the server for this calculation only and is not stored.</p>
+        <p className="text-xs text-muted">The data is used for this calculation only and is not stored.</p>
       </div>
       {res && !res.ok && <div role="alert" className="card p-5 text-coral">{res.error}</div>}
       {res && res.ok && (

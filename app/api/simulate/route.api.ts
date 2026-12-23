@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import { analyze } from "@/lib/pipeline";
 import { simulate, DEFAULT_SIM, type SimSpec } from "@/lib/simulate";
 import { SHEDDING, GENERATION } from "@/lib/kernels";
@@ -27,5 +26,5 @@ export async function POST(req: Request) {
   const generation = GENERATION.some((k) => k.key === b.generation) ? (b.generation as string) : GENERATION[0].key;
   const sim = simulate(spec, truthShedding, generation);
   const result = analyze(sim.obs, { from: sim.truth[0].date, shedding: assumedShedding, generation, sensitivity: false });
-  return NextResponse.json({ spec, truth: sim.truth, obs: sim.obs, result });
+  return Response.json({ spec, truth: sim.truth, obs: sim.obs, result });
 }
