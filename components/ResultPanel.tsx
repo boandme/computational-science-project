@@ -13,7 +13,7 @@ export function Verdict({ r }: { r: AnalyzeResult }) {
   const word = verdict === "growing" ? "Growing" : verdict === "shrinking" ? "Shrinking" : "Can't tell yet";
   return (
     <div className={`rounded-xl border px-5 py-4 ${tone}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide">Latest settled estimate · infections around {fmtDate(r.latest.date)}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-ink/80">Latest settled estimate · infections around {fmtDate(r.latest.date)}</p>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <p className="text-3xl font-semibold">{word}</p>
         <p className="text-lg font-semibold tabular text-ink">
