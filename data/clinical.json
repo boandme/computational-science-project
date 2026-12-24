@@ -1,0 +1,636 @@
+{
+ "note": "State weekly new COVID-19 admissions (CDC NHSN HRD) against each plant's settled reconstructed infections and Rₑ, full history, same pipeline as the app without bootstrap.",
+ "lagWeeks": 2,
+ "overall": {
+  "directionRe": 0.72,
+  "directionWastewater": 0.689,
+  "weeks": 1520
+ },
+ "medianR": 0.35,
+ "sites": [
+  {
+   "id": "or-934",
+   "label": "Benton County, OR",
+   "state": "OR",
+   "weeks": 231,
+   "bestLagWeeks": 3,
+   "rInfections": 0.311,
+   "n": 227,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.19,
+     "wastewater": 0.422
+    },
+    {
+     "lag": 1,
+     "infections": 0.239,
+     "wastewater": 0.311
+    },
+    {
+     "lag": 2,
+     "infections": 0.282,
+     "wastewater": 0.301
+    },
+    {
+     "lag": 3,
+     "infections": 0.311,
+     "wastewater": 0.187
+    },
+    {
+     "lag": 4,
+     "infections": 0.269,
+     "wastewater": 0.117
+    }
+   ],
+   "directionRe": 0.69,
+   "directionWastewater": 0.681,
+   "directionWeeks": 145
+  },
+  {
+   "id": "mn-1883",
+   "label": "Blue Earth & Nicollet Counties, MN",
+   "state": "MN",
+   "weeks": 129,
+   "bestLagWeeks": 1,
+   "rInfections": 0.296,
+   "n": 127,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.185,
+     "wastewater": 0.354
+    },
+    {
+     "lag": 1,
+     "infections": 0.296,
+     "wastewater": 0.267
+    },
+    {
+     "lag": 2,
+     "infections": 0.285,
+     "wastewater": 0.226
+    },
+    {
+     "lag": 3,
+     "infections": 0.21,
+     "wastewater": 0.17
+    },
+    {
+     "lag": 4,
+     "infections": 0.172,
+     "wastewater": 0.174
+    }
+   ],
+   "directionRe": 0.732,
+   "directionWastewater": 0.671,
+   "directionWeeks": 82
+  },
+  {
+   "id": "il-638",
+   "label": "Cook County, IL",
+   "state": "IL",
+   "weeks": 157,
+   "bestLagWeeks": 4,
+   "rInfections": 0.35,
+   "n": 152,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": -0.002,
+     "wastewater": 0.061
+    },
+    {
+     "lag": 1,
+     "infections": 0.165,
+     "wastewater": 0.351
+    },
+    {
+     "lag": 2,
+     "infections": 0.24,
+     "wastewater": 0.304
+    },
+    {
+     "lag": 3,
+     "infections": 0.342,
+     "wastewater": 0.377
+    },
+    {
+     "lag": 4,
+     "infections": 0.35,
+     "wastewater": 0.223
+    }
+   ],
+   "directionRe": 0.714,
+   "directionWastewater": 0.747,
+   "directionWeeks": 84
+  },
+  {
+   "id": "tx-1673",
+   "label": "Dallas County, TX",
+   "state": "TX",
+   "weeks": 154,
+   "bestLagWeeks": 1,
+   "rInfections": 0.472,
+   "n": 152,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.243,
+     "wastewater": 0.478
+    },
+    {
+     "lag": 1,
+     "infections": 0.472,
+     "wastewater": 0.552
+    },
+    {
+     "lag": 2,
+     "infections": 0.418,
+     "wastewater": 0.468
+    },
+    {
+     "lag": 3,
+     "infections": 0.442,
+     "wastewater": 0.433
+    },
+    {
+     "lag": 4,
+     "infections": 0.371,
+     "wastewater": 0.356
+    }
+   ],
+   "directionRe": 0.831,
+   "directionWastewater": 0.795,
+   "directionWeeks": 89
+  },
+  {
+   "id": "wi-231",
+   "label": "Dane County, WI",
+   "state": "WI",
+   "weeks": 160,
+   "bestLagWeeks": 3,
+   "rInfections": 0.414,
+   "n": 155,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.226,
+     "wastewater": 0.352
+    },
+    {
+     "lag": 1,
+     "infections": 0.258,
+     "wastewater": 0.398
+    },
+    {
+     "lag": 2,
+     "infections": 0.331,
+     "wastewater": 0.424
+    },
+    {
+     "lag": 3,
+     "infections": 0.414,
+     "wastewater": 0.335
+    },
+    {
+     "lag": 4,
+     "infections": 0.39,
+     "wastewater": 0.191
+    }
+   ],
+   "directionRe": 0.773,
+   "directionWastewater": 0.747,
+   "directionWeeks": 88
+  },
+  {
+   "id": "pa-1667",
+   "label": "Dauphin County, PA",
+   "state": "PA",
+   "weeks": 133,
+   "bestLagWeeks": 2,
+   "rInfections": 0.389,
+   "n": 130,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.214,
+     "wastewater": 0.389
+    },
+    {
+     "lag": 1,
+     "infections": 0.321,
+     "wastewater": 0.367
+    },
+    {
+     "lag": 2,
+     "infections": 0.389,
+     "wastewater": 0.298
+    },
+    {
+     "lag": 3,
+     "infections": 0.326,
+     "wastewater": 0.201
+    },
+    {
+     "lag": 4,
+     "infections": 0.184,
+     "wastewater": 0.239
+    }
+   ],
+   "directionRe": 0.773,
+   "directionWastewater": 0.818,
+   "directionWeeks": 66
+  },
+  {
+   "id": "co-1902",
+   "label": "Douglas County, CO",
+   "state": "CO",
+   "weeks": 144,
+   "bestLagWeeks": 0,
+   "rInfections": 0.35,
+   "n": 143,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.35,
+     "wastewater": 0.471
+    },
+    {
+     "lag": 1,
+     "infections": 0.223,
+     "wastewater": 0.255
+    },
+    {
+     "lag": 2,
+     "infections": 0.182,
+     "wastewater": 0.174
+    },
+    {
+     "lag": 3,
+     "infections": 0.179,
+     "wastewater": 0.234
+    },
+    {
+     "lag": 4,
+     "infections": 0.218,
+     "wastewater": 0.209
+    }
+   ],
+   "directionRe": 0.643,
+   "directionWastewater": 0.675,
+   "directionWeeks": 84
+  },
+  {
+   "id": "nc-1662",
+   "label": "Forsyth County, NC",
+   "state": "NC",
+   "weeks": 130,
+   "bestLagWeeks": 3,
+   "rInfections": 0.405,
+   "n": 126,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.193,
+     "wastewater": 0.357
+    },
+    {
+     "lag": 1,
+     "infections": 0.338,
+     "wastewater": 0.422
+    },
+    {
+     "lag": 2,
+     "infections": 0.402,
+     "wastewater": 0.401
+    },
+    {
+     "lag": 3,
+     "infections": 0.405,
+     "wastewater": 0.304
+    },
+    {
+     "lag": 4,
+     "infections": 0.316,
+     "wastewater": 0.203
+    }
+   ],
+   "directionRe": 0.859,
+   "directionWastewater": 0.775,
+   "directionWeeks": 71
+  },
+  {
+   "id": "ga-1697",
+   "label": "Fulton County, GA",
+   "state": "GA",
+   "weeks": 138,
+   "bestLagWeeks": 2,
+   "rInfections": 0.397,
+   "n": 135,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.174,
+     "wastewater": 0.378
+    },
+    {
+     "lag": 1,
+     "infections": 0.312,
+     "wastewater": 0.455
+    },
+    {
+     "lag": 2,
+     "infections": 0.397,
+     "wastewater": 0.359
+    },
+    {
+     "lag": 3,
+     "infections": 0.364,
+     "wastewater": 0.211
+    },
+    {
+     "lag": 4,
+     "infections": 0.246,
+     "wastewater": 0.098
+    }
+   ],
+   "directionRe": 0.695,
+   "directionWastewater": 0.683,
+   "directionWeeks": 82
+  },
+  {
+   "id": "al-1718",
+   "label": "Jefferson County, AL",
+   "state": "AL",
+   "weeks": 131,
+   "bestLagWeeks": 2,
+   "rInfections": 0.566,
+   "n": 128,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.295,
+     "wastewater": 0.527
+    },
+    {
+     "lag": 1,
+     "infections": 0.434,
+     "wastewater": 0.551
+    },
+    {
+     "lag": 2,
+     "infections": 0.566,
+     "wastewater": 0.377
+    },
+    {
+     "lag": 3,
+     "infections": 0.453,
+     "wastewater": 0.172
+    },
+    {
+     "lag": 4,
+     "infections": 0.194,
+     "wastewater": 0.158
+    }
+   ],
+   "directionRe": 0.835,
+   "directionWastewater": 0.694,
+   "directionWeeks": 85
+  },
+  {
+   "id": "id-1879",
+   "label": "Kootenai County, ID",
+   "state": "ID",
+   "weeks": 162,
+   "bestLagWeeks": 3,
+   "rInfections": 0.263,
+   "n": 157,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.177,
+     "wastewater": 0.289
+    },
+    {
+     "lag": 1,
+     "infections": 0.196,
+     "wastewater": 0.291
+    },
+    {
+     "lag": 2,
+     "infections": 0.216,
+     "wastewater": 0.228
+    },
+    {
+     "lag": 3,
+     "infections": 0.263,
+     "wastewater": 0.237
+    },
+    {
+     "lag": 4,
+     "infections": 0.194,
+     "wastewater": 0.203
+    }
+   ],
+   "directionRe": 0.701,
+   "directionWastewater": 0.69,
+   "directionWeeks": 117
+  },
+  {
+   "id": "wv-2558",
+   "label": "Monongalia County, WV",
+   "state": "WV",
+   "weeks": 223,
+   "bestLagWeeks": 1,
+   "rInfections": 0.391,
+   "n": 221,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.191,
+     "wastewater": 0.463
+    },
+    {
+     "lag": 1,
+     "infections": 0.391,
+     "wastewater": 0.259
+    },
+    {
+     "lag": 2,
+     "infections": 0.174,
+     "wastewater": 0.124
+    },
+    {
+     "lag": 3,
+     "infections": 0.174,
+     "wastewater": 0.222
+    },
+    {
+     "lag": 4,
+     "infections": 0.105,
+     "wastewater": 0.04
+    }
+   ],
+   "directionRe": 0.667,
+   "directionWastewater": 0.665,
+   "directionWeeks": 156
+  },
+  {
+   "id": "fl-1702",
+   "label": "Orange & Pinellas Counties, FL",
+   "state": "FL",
+   "weeks": 150,
+   "bestLagWeeks": 1,
+   "rInfections": 0.344,
+   "n": 148,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.19,
+     "wastewater": 0.374
+    },
+    {
+     "lag": 1,
+     "infections": 0.344,
+     "wastewater": 0.322
+    },
+    {
+     "lag": 2,
+     "infections": 0.313,
+     "wastewater": 0.358
+    },
+    {
+     "lag": 3,
+     "infections": 0.29,
+     "wastewater": 0.286
+    },
+    {
+     "lag": 4,
+     "infections": 0.273,
+     "wastewater": 0.209
+    }
+   ],
+   "directionRe": 0.783,
+   "directionWastewater": 0.795,
+   "directionWeeks": 83
+  },
+  {
+   "id": "ks-1710",
+   "label": "Saline County, KS",
+   "state": "KS",
+   "weeks": 132,
+   "bestLagWeeks": 1,
+   "rInfections": 0.291,
+   "n": 130,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.153,
+     "wastewater": 0.307
+    },
+    {
+     "lag": 1,
+     "infections": 0.291,
+     "wastewater": 0.319
+    },
+    {
+     "lag": 2,
+     "infections": 0.283,
+     "wastewater": 0.176
+    },
+    {
+     "lag": 3,
+     "infections": 0.249,
+     "wastewater": 0.057
+    },
+    {
+     "lag": 4,
+     "infections": 0.06,
+     "wastewater": -0.046
+    }
+   ],
+   "directionRe": 0.67,
+   "directionWastewater": 0.598,
+   "directionWeeks": 88
+  },
+  {
+   "id": "ut-1877",
+   "label": "Salt Lake County, UT",
+   "state": "UT",
+   "weeks": 120,
+   "bestLagWeeks": 2,
+   "rInfections": 0.323,
+   "n": 117,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": 0.06,
+     "wastewater": 0.29
+    },
+    {
+     "lag": 1,
+     "infections": 0.215,
+     "wastewater": 0.353
+    },
+    {
+     "lag": 2,
+     "infections": 0.323,
+     "wastewater": 0.255
+    },
+    {
+     "lag": 3,
+     "infections": 0.291,
+     "wastewater": 0.173
+    },
+    {
+     "lag": 4,
+     "infections": 0.177,
+     "wastewater": 0.096
+    }
+   ],
+   "directionRe": 0.675,
+   "directionWastewater": 0.585,
+   "directionWeeks": 83
+  },
+  {
+   "id": "nv-554",
+   "label": "Washoe County, NV",
+   "state": "NV",
+   "weeks": 179,
+   "bestLagWeeks": 2,
+   "rInfections": 0.136,
+   "n": 176,
+   "byLag": [
+    {
+     "lag": 0,
+     "infections": -0.002,
+     "wastewater": 0.062
+    },
+    {
+     "lag": 1,
+     "infections": 0.085,
+     "wastewater": 0.055
+    },
+    {
+     "lag": 2,
+     "infections": 0.136,
+     "wastewater": 0.143
+    },
+    {
+     "lag": 3,
+     "infections": 0.032,
+     "wastewater": -0.054
+    },
+    {
+     "lag": 4,
+     "infections": 0.034,
+     "wastewater": 0.109
+    }
+   ],
+   "directionRe": 0.624,
+   "directionWastewater": 0.534,
+   "directionWeeks": 117
+  }
+ ]
+}

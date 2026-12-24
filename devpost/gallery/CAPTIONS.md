@@ -9,3 +9,4 @@
 7. **07-upload-csv.png**: The same pipeline on an uploaded CSV of date and concentration (here, Salt Lake County, UT samples).
 8. **08-method.png**: The method page, with the forward model, LOESS, Richardson–Lucy/EMS deconvolution, renewal-equation Rₑ and validation written out.
 9. **09-mobile.png**: The explorer on a phone.
+10. **10-hospital-check.png**: Checked against real hospital data: Rₑ pointed the same way as state COVID-19 admissions two weeks later in 72% of 1,520 plant-weeks.

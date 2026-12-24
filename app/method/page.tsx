@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import clinical from "@/data/clinical.json";
 
 export const metadata: Metadata = { title: "Method · SewerSignal" };
 
@@ -74,6 +75,12 @@ export default function Method() {
         0.08 and the correct direction on over 85% of settled days. Other tests check the gamma CDF against closed forms, that the renewal
         estimator returns the exact R of an exponential epidemic and is scale-invariant, and that deconvolution recovers the timing of a
         blurred pulse to within 2 days.
+      </p>
+
+      <p className="mt-3">
+        Against real data: the full history of every plant is compared with its state&apos;s weekly new COVID-19 hospital admissions (CDC NHSN).
+        In weeks when admissions changed by 10% or more, the direction of Rₑ (above or below 1) matched the direction of admissions {clinical.lagWeeks} weeks later
+        in {Math.round(clinical.overall.directionRe * 100)}% of {clinical.overall.weeks.toLocaleString()} plant-weeks, against {Math.round(clinical.overall.directionWastewater * 100)}% for the raw wastewater trend. Details and limits are on the Validation lab page.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold">7. Limits</h2>

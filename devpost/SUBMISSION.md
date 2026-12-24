@@ -15,6 +15,7 @@ But a concentration answers neither question a health department or a school act
 - **Explore** 16 real US treatment plants in 16 states (NWSS data, 2020–2025). For each it shows: (1) the raw samples with a robust smooth; (2) the reconstructed infection curve next to the wastewater curve, so you can see that infections led the wastewater, typically by 7–11 days at these plants; (3) Rₑ over time with a 90% bootstrap band; (4) a verdict for the latest settled date: growing, shrinking, or can't tell yet, translated into how fast infections were doubling or halving (for Dane County, WI on Aug 19, 2025: Rₑ 1.23, doubling about every 17 days, 90% range 13 to over 100 days).
 - **Time travel.** Move the "analyse up to" date back and the whole pipeline re-runs as if that were the last day of data, so you can see what it would have said at the time.
 - **Sensitivity.** The latest Rₑ is recomputed under two shedding kernels and two generation intervals. A "robust" badge appears only when all four agree on the direction.
+- **Checked against hospital data.** Every plant's full history was run through the same pipeline and compared with its state's weekly new COVID-19 hospital admissions (CDC NHSN). Over 1,520 plant-weeks when admissions clearly rose or fell, Rₑ pointed the same way as admissions two weeks later 72% of the time (the raw wastewater trend: 69%; a coin: 50%). The median plant's weekly growth correlated with admissions growth at r = 0.35, with the best lead between 0 and 4 weeks. One plant against a whole state is a rough match, and these are settled estimates, not real-time ones; the Validation lab page says so next to the numbers.
 - **Validation lab.** Simulate an epidemic with a known R (renewal equation), pass it through the shedding kernel, sample it 1–7 times a week with noise, and analyse it blind. It shows the true R next to the estimate, with mean absolute error, direction accuracy and interval coverage. You can also deliberately analyse with the wrong kernel to see what misspecification does.
 - **Your data.** Paste or upload a CSV of date and concentration to run the same pipeline.
 
@@ -31,7 +32,7 @@ I built it as a Next.js (App Router, TypeScript) app with Tailwind CSS. All the 
 
 The data comes from CDC's public NWSS SARS-CoV-2 concentration dataset on data.cdc.gov (g653-rqe2, archived September 2025), with site metadata from dataset 2ew6-ywp6. A Python script downloads and rebuilds the bundled subset, so it is reproducible.
 
-There are 14 automated tests (Vitest). The gamma CDF is checked against closed forms. The renewal estimator returns the exact R of an exponential epidemic and doesn't change when incidence is rescaled. Deconvolution recovers the timing of a blurred pulse to within 2 days. End to end on a simulated epidemic, the mean absolute error in Rₑ must be below 0.08 and the direction must be right on more than 85% of settled days. Averaged over five noise draws of the default scenario, the error is about 0.056 and the direction is right on about 94% of settled days.
+There are 17 automated tests (Vitest). The gamma CDF is checked against closed forms. The renewal estimator returns the exact R of an exponential epidemic and doesn't change when incidence is rescaled. Deconvolution recovers the timing of a blurred pulse to within 2 days. End to end on a simulated epidemic, the mean absolute error in Rₑ must be below 0.08 and the direction must be right on more than 85% of settled days. Averaged over five noise draws of the default scenario, the error is about 0.056 and the direction is right on about 94% of settled days.
 
 ## Challenges we ran into
 - **Deconvolution amplifying noise.** My first version reproduced the smoothed signal almost perfectly and gave nonsense: Rₑ jumping between 0.5 and 1.7 every few days on a simulation whose true R changed only a few times. Adding the EMS smoothing step and tuning it in the validation lab brought the error from about 0.25 down to about 0.05.
@@ -42,7 +43,7 @@ There are 14 automated tests (Vitest). The gamma CDF is checked against closed f
 
 ## Accomplishments that we're proud of
 - A complete inverse-problem pipeline, written from first principles, running on real public data from 16 plants.
-- A built-in validation lab, so judges and users can see when the method works and when it doesn't.
+- A built-in validation lab, so judges and users can see when the method works and when it doesn't, plus a check against real hospital admissions in all 16 states.
 - The sensitivity check and "robust" badge: the app says "can't tell yet" more often than it says "growing".
 - Time travel to replay what the method would have said on any past date.
 
@@ -54,7 +55,7 @@ There are 14 automated tests (Vitest). The gamma CDF is checked against closed f
 ## What's next
 - Live data from CDC's current wastewater dataset (j9g8-acpt) as it updates.
 - Influenza A and RSV, which NWSS also tracks, with their own shedding kernels.
-- Comparison with hospital admission trends for each county.
+- Comparison with hospital admissions for each plant's own service area instead of the whole state.
 - Proper Bayesian uncertainty, for example a renewal-equation model fitted directly to wastewater, as in recent methods papers.
 
 ## Real-world applications
@@ -70,6 +71,7 @@ Next.js, React, TypeScript, Tailwind CSS, Node.js, SVG, Python (data preparation
 2. Ganyani T, Kremer C, Chen D, Torneri A, Faes C, Wallinga J, Hens N. Estimating the generation interval for coronavirus disease (COVID-19) based on symptom onset data, March 2020. Euro Surveill. 2020;25(17):2000257. https://doi.org/10.2807/1560-7917.ES.2020.25.17.2000257
 3. Centers for Disease Control and Prevention. NWSS Public SARS-CoV-2 Concentration in Wastewater Data (data.cdc.gov dataset g653-rqe2) and NWSS metric data (2ew6-ywp6). https://data.cdc.gov/Public-Health-Surveillance/NWSS-Public-SARS-CoV-2-Concentration-in-Wastewater/g653-rqe2
 4. Wallinga J, Lipsitch M. How generation intervals shape the relationship between growth rates and reproductive numbers. Proc Biol Sci. 2007;274(1609):599–604. https://pmc.ncbi.nlm.nih.gov/articles/PMC1766383
+5. Centers for Disease Control and Prevention, National Healthcare Safety Network. Weekly Hospital Respiratory Data (HRD) Metrics by Jurisdiction. data.cdc.gov dataset ua7e-t2fy (public domain). https://data.cdc.gov/d/ua7e-t2fy
 
 The data is public and aggregated at treatment-plant level, with no personal information. SewerSignal is an independent tool, not a CDC product.
 
