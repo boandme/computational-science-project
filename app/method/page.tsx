@@ -54,6 +54,11 @@ export default function Method() {
         and SD 1.51 d (both Ganyani et al. 2020). Later variants may have shorter intervals, which would pull Rₑ towards 1. That is one reason
         the sensitivity table exists.
       </p>
+      <p className="mt-2">
+        Doubling time: the daily growth rate r solves the Euler–Lotka relation for the same discrete generation interval,
+      </p>
+      <Eq>Rₑ = 1 / Σ_k w(k) · e^(−r·k)   ·   doubling (or halving) time = ln 2 / |r|</Eq>
+      <p>which is Wallinga and Lipsitch&apos;s R = 1/M(−r). The ends of the Rₑ range give the range of doubling times.</p>
 
       <h2 className="mt-10 text-xl font-semibold">5. Uncertainty and robustness</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6">
@@ -84,6 +89,7 @@ export default function Method() {
         <li>Huisman JS, Scire J, Caduff L, et al. Wastewater-based estimation of the effective reproductive number of SARS-CoV-2. <i>Environ Health Perspect</i> 2022;130(5):057011. <a className="text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9135136">PMC9135136</a></li>
         <li>Ganyani T, Kremer C, Chen D, et al. Estimating the generation interval for coronavirus disease (COVID-19) based on symptom onset data, March 2020. <i>Euro Surveill</i> 2020;25(17):2000257. <a className="text-brand underline" href="https://doi.org/10.2807/1560-7917.ES.2020.25.17.2000257">doi:10.2807/1560-7917.ES.2020.25.17.2000257</a></li>
         <li>Centers for Disease Control and Prevention. NWSS Public SARS-CoV-2 Concentration in Wastewater Data. data.cdc.gov dataset g653-rqe2. <a className="text-brand underline" href="https://data.cdc.gov/Public-Health-Surveillance/NWSS-Public-SARS-CoV-2-Concentration-in-Wastewater/g653-rqe2">data.cdc.gov</a></li>
+        <li>Wallinga J, Lipsitch M. How generation intervals shape the relationship between growth rates and reproductive numbers. <i>Proc Biol Sci</i> 2007;274(1609):599–604. <a className="text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1766383">PMC1766383</a></li>
       </ol>
     </article>
   );
