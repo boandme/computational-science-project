@@ -106,3 +106,29 @@ export function generationPmf(key: string): number[] {
   const s = p.reduce((a, b) => a + b, 0);
   return p.map((v) => v / s);
 }
+
+/**
+ * Daily growth rate r implied by a reproduction number R and a discrete generation-interval pmf w
+ * (w[s] = chance the interval is s days). Solves the Euler-Lotka relation R = 1 / Σ w[s]·e^(−r·s)
+ * (Wallinga & Lipsitch 2007, R = 1/M(−r)), which is the growth rate of the same renewal equation
+ * the app uses to estimate R. Returns null for non-finite or non-positive R.
+ */
+export function growthRate(R: number, w: number[]): number | null {
+  if (!Number.isFinite(R) || R <= 0) return null;
+  const f = (r: number) => w.reduce((s, p, i) => s + p * Math.exp(-r * i), 0) - 1 / R;
+  // f is decreasing in r; bracket the root
+  let lo = -1, hi = 1;
+  if (f(lo) < 0 || f(hi) > 0) return null;
+  for (let k = 0; k < 80; k++) {
+    const mid = (lo + hi) / 2;
+    if (f(mid) > 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/** Days for infections to double (r > 0) or halve (r < 0). Null when r is ~0 or unknown. */
+export function doublingDays(r: number | null): number | null {
+  if (r == null || Math.abs(r) < 1e-4) return null;
+  return Math.LN2 / Math.abs(r);
+}

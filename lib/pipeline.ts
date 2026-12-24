@@ -1,4 +1,4 @@
-import { generationPmf, MAX_KERNEL_DAYS, pmfMean, sheddingKernel, GENERATION, SHEDDING } from "./kernels";
+import { generationPmf, growthRate, MAX_KERNEL_DAYS, pmfMean, sheddingKernel, GENERATION, SHEDDING } from "./kernels";
 import { rng } from "./random";
 
 export type Obs = [string, number]; // ISO date, concentration (> 0)
@@ -185,7 +185,11 @@ export interface AnalyzeResult {
   ok: true;
   days: DayPoint[];
   observed: { date: string; value: number }[];
-  latest: { date: string; R: number; rLo: number; rHi: number; verdict: "growing" | "shrinking" | "uncertain"; robust: boolean } | null;
+  latest: {
+    date: string; R: number; rLo: number; rHi: number; verdict: "growing" | "shrinking" | "uncertain"; robust: boolean;
+    /** Daily growth rate implied by R (and by the ends of its range) under the chosen generation interval. */
+    growth: { r: number | null; lo: number | null; hi: number | null };
+  } | null;
   sensitivity: { shedding: string; generation: string; latestR: number }[];
   leadDays: number | null;
   kernelMeanDays: number;
@@ -310,7 +314,10 @@ export function analyze(series: Obs[], opts: AnalyzeOptions = {}): AnalyzeResult
         }
       robust = verdict !== "uncertain" && sensitivity.every((s) => (verdict === "growing" ? s.latestR > 1 : s.latestR < 1));
     }
-    latest = { date: lastSolid.date, R: lastSolid.R!, rLo: lastSolid.rLo!, rHi: lastSolid.rHi!, verdict, robust };
+    latest = {
+      date: lastSolid.date, R: lastSolid.R!, rLo: lastSolid.rLo!, rHi: lastSolid.rHi!, verdict, robust,
+      growth: { r: growthRate(lastSolid.R!, w), lo: growthRate(lastSolid.rLo!, w), hi: growthRate(lastSolid.rHi!, w) },
+    };
   }
   // lead of infections over wastewater by cross-correlation of log-differences
   let leadDays: number | null = null;

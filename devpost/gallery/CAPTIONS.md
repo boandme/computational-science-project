@@ -1,7 +1,7 @@
 # Gallery captions
 
-1. **01-landing.png**: The landing page, with a live analysis of Dane County, WI from real CDC NWSS data: reconstructed infections lead the wastewater signal.
-2. **02-explore-verdict.png**: Exploring a plant. The verdict card says the latest settled Rₑ is 1.23 (90% range 1.03–1.32), robust to kernel choice, above raw samples and their robust LOESS smooth.
+1. **01-landing.png**: The landing page, with a live analysis of Dane County, WI from real CDC NWSS data. Reconstructed infections lead the wastewater signal, and the latest Rₑ appears as a doubling time.
+2. **02-explore-verdict.png**: Exploring a plant. The verdict: latest settled Rₑ 1.23 (90% range 1.03–1.32), infections doubling about every 17 days. It is robust to kernel choice and sits above the raw samples and their LOESS smooth.
 3. **03-infections-lead.png**: Reconstructed infections (teal, with bootstrap band) lead the wastewater signal (grey dashed). The provisional right edge is shaded.
 4. **04-rt-and-sensitivity.png**: Rₑ over a year, with the 90% band, plus the sensitivity table: the latest Rₑ under two shedding kernels and two generation intervals.
 5. **05-validation-lab.png**: The validation lab. A simulated epidemic with known R is analysed blind; error, direction accuracy and interval coverage are shown live.

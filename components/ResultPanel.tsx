@@ -1,6 +1,7 @@
 "use client";
 import { TimeChart, type Series } from "./TimeChart";
 import type { AnalyzeResult } from "@/lib/pipeline";
+import { doublingDays } from "@/lib/kernels";
 
 const T = (iso: string) => Date.parse(iso + "T00:00:00Z");
 const fmtDate = (iso: string) => new Date(T(iso)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -25,7 +26,33 @@ export function Verdict({ r }: { r: AnalyzeResult }) {
           ? "The range includes 1, so the data can't yet say whether infections are rising or falling."
           : `Each infection was leading to ${verdict === "growing" ? "more" : "fewer"} than one new infection.`}
       </p>
+      <PaceLine r={r} />
     </div>
+  );
+}
+
+const days = (d: number) => (d >= 100 ? "more than 100 days" : `${Math.round(d)} days`);
+
+/** Rₑ translated into how fast infections were doubling or halving, with the same 90% range. */
+export function PaceLine({ r }: { r: AnalyzeResult }) {
+  const g = r.latest?.growth;
+  if (!r.latest || !g || g.r == null || r.latest.verdict === "uncertain") return null;
+  const grow = r.latest.verdict === "growing";
+  const mid = doublingDays(g.r);
+  // for growth, the fastest doubling comes from the top of the R range; for decline, the bottom
+  const fast = doublingDays(grow ? g.hi : g.lo);
+  const slow = doublingDays(grow ? g.lo : g.hi);
+  if (mid == null) return null;
+  return (
+    <p className="mt-2 text-sm text-ink">
+      <strong>
+        Infections were {grow ? "doubling" : "halving"} about every {days(mid)}
+      </strong>
+      {fast != null && slow != null && (
+        <span className="text-ink/70"> (90% range {Math.round(fast)} to {slow >= 100 ? "100+" : Math.round(slow)} days)</span>
+      )}
+      <span className="text-ink/70">, under the chosen generation interval.</span>
+    </p>
   );
 }
 

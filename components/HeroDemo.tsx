@@ -3,13 +3,14 @@ import { apiFetch } from "@/lib/api-client";
 import { useEffect, useState } from "react";
 import { TimeChart } from "./TimeChart";
 import type { AnalyzeResult } from "@/lib/pipeline";
+import { PaceLine } from "./ResultPanel";
 
 const T = (iso: string) => Date.parse(iso + "T00:00:00Z");
 
 export function HeroDemo() {
   const [r, setR] = useState<(AnalyzeResult & { site: { label: string } }) | null>(null);
   useEffect(() => {
-    apiFetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ siteId: "wi-231", from: "2024-09-01" }) })
+    apiFetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ siteId: "wi-231" }) })
       .then((x) => x.json())
       .then((d) => d.ok && setR(d));
   }, []);
@@ -37,6 +38,7 @@ export function HeroDemo() {
           {new Date(T(r.latest.date)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}.
         </p>
       )}
+      <PaceLine r={r} />
     </div>
   );
 }
