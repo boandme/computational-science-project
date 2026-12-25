@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import clinical from "@/data/clinical.json";
+import rt from "@/data/realtime.json";
 
 export const metadata: Metadata = { title: "Method · SewerSignal" };
 
@@ -80,6 +81,13 @@ export default function Method() {
         Against real data: the full history of every plant is compared with its state&apos;s weekly new COVID-19 hospital admissions (CDC NHSN).
         In weeks when admissions changed by 10% or more, the direction of Rₑ (above or below 1) matched the direction of admissions {clinical.lagWeeks} weeks later
         in {Math.round(clinical.overall.directionRe * 100)}% of {clinical.overall.weeks.toLocaleString()} plant-weeks, against {Math.round(clinical.overall.directionWastewater * 100)}% for the raw wastewater trend. Details and limits are on the Validation lab page.
+      </p>
+      <p className="mt-3">
+        Those are settled estimates. To see what the app would have said at the time, every plant was also replayed week by week with
+        only the data up to each week&apos;s last day ({rt.overall.weeks.toLocaleString()} weekly calls). {Math.round(rt.overall.confidentShare * 100)}% of weeks gave
+        a growing or shrinking call; {Math.round(rt.overall.heldDirection * 100)}% of those pointed the same way once the data settled, and{" "}
+        {Math.round(rt.overall.confidentDirectionVsAdmissions * 100)}% matched admissions {rt.lagWeeks} weeks later. The leaning of Rₑ in every week, confident or not,
+        matched admissions {Math.round(rt.overall.directionVsAdmissions * 100)}% of the time.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold">7. Limits</h2>

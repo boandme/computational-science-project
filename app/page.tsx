@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HeroDemo } from "@/components/HeroDemo";
 import clinical from "@/data/clinical.json";
+import rt from "@/data/realtime.json";
 
 const STEPS = [
   ["Smooth", "LOESS on log concentration, with outliers down-weighted, over a window of at least four weeks that widens when sampling is sparse.", "Single samples are noisy; one high reading shouldn't flip the call."],
@@ -45,8 +46,11 @@ export default function Home() {
               <span className="tabular">{Math.round(c.overall.directionWastewater * 100)}%</span>, and a coin 50%.
             </p>
             <p className="mt-3 text-muted">
-              Admissions: CDC National Healthcare Safety Network. One plant is compared with a whole state, and these are settled estimates,
-              not real-time ones. <Link className="link" href="/lab">See every plant and the simulation checks</Link>
+              Replayed week by week with only the data available at the time, {Math.round(rt.overall.heldDirection * 100)}% of growing or
+              shrinking calls still pointed the same way once the data settled.
+            </p>
+            <p className="mt-3 text-muted">
+              Admissions: CDC National Healthcare Safety Network. One plant is compared with a whole state. <Link className="link" href="/lab">See every plant and the simulation checks</Link>
             </p>
           </div>
         </div>

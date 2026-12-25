@@ -25,6 +25,7 @@ npm test           # kernels, deconvolution, renewal equation, end-to-end recove
 - `lib/pipeline.ts`: LOESS, Richardson–Lucy, renewal Rₑ, bootstrap, `analyze()`
 - `lib/simulate.ts`: synthetic epidemics for validation
 - `lib/weekly.ts`: the weekly calls and how long the current call has held
+- `data/realtime.json`: every plant replayed week by week with only the data available at the time (`npx tsx scripts/realtime-check.ts`, several minutes)
 - `app/api/analyze`, `app/api/sites`, `app/api/simulate`: API route handlers
 - `data/sites.json`: 16 US treatment plants from CDC NWSS (`scripts/fetch-data.py` then `scripts/build-data.py` rebuilds it)
 - `data/admissions.json`, `data/clinical.json`: state weekly COVID-19 admissions (CDC NHSN, `python3 scripts/fetch-admissions.py`) and the comparison shown on the Validation lab page (`npx tsx scripts/clinical-check.ts`; helpers in `lib/clinical.ts`)
@@ -36,6 +37,6 @@ Hosted on GitHub Pages: every push to `main` builds the static site, where the A
 
 ## Limits
 - Estimates are relative (an index), not case counts, and the last ten days are provisional.
-- The hospital comparison sets one plant against a whole state and uses settled estimates, not what could be said in real
-  time, so the real-time record would be weaker.
+- The hospital comparison sets one plant against a whole state. Replayed in real time, only about a third of weeks give a
+  growing or shrinking call; those almost never reverse, and they matched admissions two weeks later about two times in three.
 - An independent research and teaching tool, not an official CDC product. The bundled data ends in September 2025.

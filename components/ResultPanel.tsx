@@ -3,6 +3,7 @@ import { TimeChart, type Series } from "./TimeChart";
 import type { AnalyzeResult } from "@/lib/pipeline";
 import Link from "next/link";
 import clinical from "@/data/clinical.json";
+import { REALTIME } from "./RealtimeCheck";
 import { doublingDays } from "@/lib/kernels";
 import { streak, weeklyCalls, type Call, type WeekCall } from "@/lib/weekly";
 
@@ -62,6 +63,11 @@ function PlanningNote({ verdict, clin }: { verdict: Call; clin?: ClinicalSite })
   const record = clin
     ? `At this plant, a growing or shrinking call matched the direction of ${STATE_NAMES[clin.state] ?? clin.state} COVID-19 hospital admissions ${lag} weeks later in ${Math.round(clin.directionRe * 100)}% of ${clin.directionWeeks} scored weeks (all 16 plants: ${Math.round(CLIN.overall.directionRe * 100)}%).`
     : `Across the 16 bundled plants, a growing or shrinking call matched the direction of state COVID-19 hospital admissions ${lag} weeks later in ${Math.round(CLIN.overall.directionRe * 100)}% of scored weeks.`;
+  const rt = clin ? REALTIME.sites.find((s) => s.id === clin.id) : undefined;
+  const live =
+    rt && rt.confident >= 5
+      ? ` Replayed week by week with only the data available at the time, ${rt.confident} of its ${rt.weeks} weekly calls were growing or shrinking, and ${Math.round((rt.heldDirection / rt.confident) * 100)}% of those held once the data settled.`
+      : "";
   const next =
     verdict === "growing"
       ? `If it holds, expect admissions to start rising in about ${lag} weeks. Share it with hospital and long-term care contacts now, and check that the next one or two samples agree before escalating.`
@@ -73,7 +79,7 @@ function PlanningNote({ verdict, clin }: { verdict: Call; clin?: ClinicalSite })
       <h3 className="text-lg">What to do next</h3>
       <div>
         <p>{next}</p>
-        <p className="mt-1 text-muted">{record} <Link className="link" href="/lab">How this was checked</Link></p>
+        <p className="mt-1 text-muted">{record}{live} <Link className="link" href="/lab">How this was checked</Link></p>
       </div>
     </div>
   );

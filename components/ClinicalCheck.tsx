@@ -63,7 +63,7 @@ export function ClinicalCheck() {
       </details>
       <p className="mt-4 text-sm text-muted">
         Limits: one plant is compared with a whole state, so agreement for a matching hospital area is likely higher. These are settled
-        estimates that use data on both sides of each week, not what the app could say in real time. The common lag was chosen as the
+        estimates that use data on both sides of each week, not what the app could say in real time (the next check replays that). The common lag was chosen as the
         median of the plants&apos; best lags. Admissions: {(adm as { source: string }).source}. Weeks with under 80% of hospitals reporting are dropped.
       </p>
     </section>
