@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
+import { Archivo, Archivo_Narrow, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const text = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-text", display: "swap" });
-const cond = IBM_Plex_Sans_Condensed({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-cond", display: "swap" });
-const num = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-num", display: "swap" });
+const text = Archivo({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+const cond = Archivo_Narrow({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-cond", display: "swap" });
+const num = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-num", display: "swap" });
 
 export const metadata: Metadata = {
   title: "SewerSignal: infections and Rₑ from wastewater",
