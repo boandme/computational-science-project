@@ -24,7 +24,7 @@ npm test           # kernels, deconvolution, renewal equation, end-to-end recove
 - `lib/kernels.ts`: gamma CDF/PMF, shedding and generation-interval kernels
 - `lib/pipeline.ts`: LOESS, Richardson–Lucy, renewal Rₑ, bootstrap, `analyze()`
 - `lib/simulate.ts`: synthetic epidemics for validation
-- `lib/weekly.ts`: the weekly calls and how long the current call has held
+- `lib/weekly.ts`: the weekly calls and how long the current call has held; `lib/export.ts`: the daily estimates as CSV
 - `data/realtime.json`: every plant replayed week by week with only the data available at the time (`npx tsx scripts/realtime-check.ts`, several minutes)
 - `app/api/analyze`, `app/api/sites`, `app/api/simulate`: API route handlers
 - `data/sites.json`: 16 US treatment plants from CDC NWSS (`scripts/fetch-data.py` then `scripts/build-data.py` rebuilds it)

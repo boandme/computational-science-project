@@ -30,3 +30,16 @@ describe("weekly calls", () => {
     expect(streak([])).toBe(0);
   });
 });
+
+describe("estimates CSV", () => {
+  it("writes one row per day with blanks for undefined values", async () => {
+    const { estimatesCsv } = await import("@/lib/export");
+    const days = mk("2025-01-01", [1.1, 1.2], 1);
+    days[0].R = null;
+    const lines = estimatesCsv(days).trim().split("\n");
+    expect(lines).toHaveLength(3);
+    expect(lines[0].split(",")).toHaveLength(9);
+    expect(lines[1]).toBe("2025-01-01,1,1.00,1.00,1.00,,1.050,1.150,no");
+    expect(lines[2].endsWith(",yes")).toBe(true);
+  });
+});

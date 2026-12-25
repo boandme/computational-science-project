@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ResultPanel, Verdict } from "./ResultPanel";
 import type { AnalyzeError, AnalyzeResult } from "@/lib/pipeline";
 import { GENERATION, SHEDDING } from "@/lib/kernels";
+import { estimatesCsv } from "@/lib/export";
 
 interface SiteInfo {
   id: string;
@@ -124,7 +125,19 @@ export function Explorer({ initial }: { initial?: string }) {
             <Verdict r={res} siteId={site} siteLabel={info?.label} />
             <div className="no-print flex flex-wrap items-center gap-3">
               <button className="btn btn-ghost" onClick={() => window.print()}>Print this week&apos;s brief</button>
-              <span className="text-sm text-muted">Prints the call, the last 8 weeks, what to do next and the charts.</span>
+              <button
+                className="btn btn-ghost"
+                onClick={() => {
+                  const a = document.createElement("a");
+                  a.href = URL.createObjectURL(new Blob([estimatesCsv(res.days)], { type: "text/csv" }));
+                  a.download = `sewersignal-${site}-${res.latest?.date ?? "estimates"}.csv`;
+                  a.click();
+                  URL.revokeObjectURL(a.href);
+                }}
+              >
+                Download estimates (CSV)
+              </button>
+              <span className="text-sm text-muted">The brief prints the call, the last 8 weeks, what to do next and the charts. The CSV has every day&apos;s estimate and range.</span>
             </div>
             <ResultPanel r={res} />
           </>
