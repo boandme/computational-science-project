@@ -4,13 +4,12 @@ import clinical from "@/data/clinical.json";
 export const metadata: Metadata = { title: "Method · SewerSignal" };
 
 function Eq({ children }: { children: React.ReactNode }) {
-  return <p className="my-3 overflow-x-auto rounded-lg border border-line bg-white px-4 py-3 font-mono text-sm">{children}</p>;
+  return <p className="my-3 overflow-x-auto border border-line bg-paper px-4 py-3 font-mono text-sm">{children}</p>;
 }
 
 export default function Method() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 leading-relaxed">
-      <p className="text-sm font-semibold uppercase tracking-wider text-brand">Method</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">How SewerSignal turns concentrations into Rₑ</h1>
 
       <h2 className="mt-10 text-xl font-semibold">1. The forward model</h2>
@@ -27,7 +26,7 @@ export default function Method() {
 
       <h2 className="mt-10 text-xl font-semibold">2. Smoothing</h2>
       <p className="mt-2">
-        Log concentrations are smoothed with local linear regression (LOESS, tricube weights) with one bisquare robustness pass to down-weight
+        Log concentrations are smoothed with local linear regression (LOESS, tricube weights) with one bisquare reweighting pass to down-weight
         outliers. Huisman et al. used a 21-day window. Real plant data is noisier than daily lab series, so SewerSignal uses at least a
         28-day window, widened so that each fit holds about 16 samples when sampling is sparse (up to 8 weeks). Wider windows trade
         responsiveness for stability; the validation lab shows the trade-off.
@@ -61,10 +60,10 @@ export default function Method() {
       <Eq>Rₑ = 1 / Σ_k w(k) · e^(−r·k)   ·   doubling (or halving) time = ln 2 / |r|</Eq>
       <p>which is Wallinga and Lipsitch&apos;s R = 1/M(−r). The ends of the Rₑ range give the range of doubling times.</p>
 
-      <h2 className="mt-10 text-xl font-semibold">5. Uncertainty and robustness</h2>
+      <h2 className="mt-10 text-xl font-semibold">5. Uncertainty and sensitivity</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6">
         <li>Residuals of log concentration around the smooth are resampled in blocks of three consecutive samples, the whole pipeline is re-run 40 times, and the 5th–95th percentiles are shown.</li>
-        <li>The latest settled Rₑ is labelled growing or shrinking only if its 90% range excludes 1, and &quot;robust&quot; only if all four kernel and interval combinations agree.</li>
+        <li>The latest settled Rₑ is labelled growing or shrinking only if its 90% range excludes 1, and described as holding across assumptions only if all four kernel and interval combinations agree.</li>
         <li>The range captures measurement noise, not model error. The validation lab shows coverage falling near sudden changes in R, where smoothing blurs the truth.</li>
       </ul>
 

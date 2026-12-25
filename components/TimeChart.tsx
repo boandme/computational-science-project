@@ -98,17 +98,17 @@ export function TimeChart({
   const fmtY = (v: number) => (log ? (v >= 1e6 ? `${v / 1e6}M` : v >= 1e3 ? `${v / 1e3}k` : String(v)) : String(v));
   return (
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={title}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" style={{ fontFamily: "var(--font-mono)" }} role="img" aria-label={title}>
         {shadeFrom !== undefined && shadeFrom < t1 && (
           <g>
-            <rect x={sx(Math.max(shadeFrom, t0))} y={M.t} width={sx(t1) - sx(Math.max(shadeFrom, t0))} height={H - M.t - M.b} fill="#f2a900" opacity="0.1" />
-            <text x={sx(t1) - 4} y={M.t + 12} textAnchor="end" fontSize="11" fill="#8a5300">provisional</text>
+            <rect x={sx(Math.max(shadeFrom, t0))} y={M.t} width={sx(t1) - sx(Math.max(shadeFrom, t0))} height={H - M.t - M.b} fill="#d18a00" opacity="0.1" />
+            <text x={sx(t1) - 4} y={M.t + 12} textAnchor="end" fontSize="11" fill="#7d5100">provisional</text>
           </g>
         )}
         {yt.map((v) => (
           <g key={v}>
             <line x1={M.l} x2={W - M.r} y1={sy(v)} y2={sy(v)} stroke="#e4eaed" />
-            <text x={M.l - 8} y={sy(v) + 4} textAnchor="end" fontSize="12" fill="#4a5d66" className="tabular">{fmtY(v)}</text>
+            <text x={M.l - 8} y={sy(v) + 4} textAnchor="end" fontSize="12" fill="#4b5662" className="tabular">{fmtY(v)}</text>
           </g>
         ))}
         {xt.map((t) => {
@@ -116,7 +116,7 @@ export function TimeChart({
           return (
             <g key={t}>
               <line x1={sx(t)} x2={sx(t)} y1={M.t} y2={H - M.b} stroke="#eef2f4" />
-              <text x={sx(t)} y={H - M.b + 18} textAnchor="middle" fontSize="12" fill="#4a5d66">
+              <text x={sx(t)} y={H - M.b + 18} textAnchor="middle" fontSize="12" fill="#4b5662">
                 {MONTHS[d.getUTCMonth()]}{d.getUTCMonth() === 0 || xt[0] === t ? ` ${d.getUTCFullYear()}` : ""}
               </text>
             </g>
@@ -124,8 +124,8 @@ export function TimeChart({
         })}
         {refLine && (
           <g>
-            <line x1={M.l} x2={W - M.r} y1={sy(refLine.y)} y2={sy(refLine.y)} stroke="#10222b" strokeDasharray="5 4" strokeWidth="1.3" />
-            <text x={W - M.r - 6} y={sy(refLine.y) + 16} textAnchor="end" fontSize="12" fill="#10222b" fontWeight="600">{refLine.label}</text>
+            <line x1={M.l} x2={W - M.r} y1={sy(refLine.y)} y2={sy(refLine.y)} stroke="#15202b" strokeDasharray="5 4" strokeWidth="1.3" />
+            <text x={W - M.r - 6} y={sy(refLine.y) + 16} textAnchor="end" fontSize="12" fill="#15202b" fontWeight="600">{refLine.label}</text>
           </g>
         )}
         {series.map((s) => s.band && <path key={s.label + "b"} d={bandPath(s.band)} fill={s.color} opacity="0.16" />)}
@@ -140,9 +140,9 @@ export function TimeChart({
             <path key={s.label} d={path(s.points)} fill="none" stroke={s.color} strokeWidth={s.width ?? 2.2} strokeDasharray={s.dashed ? "6 4" : undefined} />
           ),
         )}
-        <text x={14} y={(H - M.b + M.t) / 2} transform={`rotate(-90 14 ${(H - M.b + M.t) / 2})`} textAnchor="middle" fontSize="12" fill="#4a5d66">{yLabel}</text>
+        <text x={14} y={(H - M.b + M.t) / 2} transform={`rotate(-90 14 ${(H - M.b + M.t) / 2})`} textAnchor="middle" fontSize="12" fill="#4b5662">{yLabel}</text>
       </svg>
-      <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
+      <figcaption className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
         {series.map((s) => (
           <span key={s.label} className="flex items-center gap-1.5">
             {s.dots ? (
@@ -154,7 +154,7 @@ export function TimeChart({
           </span>
         ))}
         {series.some((s) => s.band) && (
-          <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-4 rounded-sm bg-brand/20" />90% bootstrap range</span>
+          <span className="flex items-center gap-1.5"><span className="inline-block h-3 w-4 bg-brand/20" />90% bootstrap range</span>
         )}
       </figcaption>
     </figure>

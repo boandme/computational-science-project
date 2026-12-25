@@ -1,39 +1,61 @@
 @import "tailwindcss";
 
+/*
+  SewerSignal design tokens: a weekly surveillance bulletin.
+  Type: IBM Plex Sans Condensed (headings), IBM Plex Sans (text), IBM Plex Mono (figures and axes), bundled with next/font.
+  Colour jobs: ink = text; brand (bulletin blue) = actions and the main data line; coral = "growing" only;
+  sage = "shrinking" only; warn = "can't tell" and the provisional band.
+  Spacing: Tailwind's 4 px scale in steps of 1, 2, 3, 4, 6, 8, 12.
+*/
 @theme {
-  --color-ink: #10222b;
-  --color-muted: #4a5d66;
-  --color-line: #d8e2e6;
-  --color-paper: #f5f8f8;
-  --color-brand: #0f6e7a;
-  --color-brand-dark: #0a515a;
-  --color-brand-soft: #e2f1f3;
-  --color-coral: #c0462c;
-  --color-coral-soft: #fcece7;
-  --color-sage: #2f7a4f;
-  --color-sage-soft: #e5f3ea;
-  --color-warn: #8a5300;
-  --color-warn-soft: #fff4df;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #15202b;
+  --color-muted: #4b5662;
+  --color-line: #d6dbe0;
+  --color-rule: #15202b;
+  --color-paper: #f4f5f7;
+  --color-brand: #1f4e79;
+  --color-brand-dark: #133556;
+  --color-brand-soft: #e6edf4;
+  --color-coral: #b3401e;
+  --color-coral-soft: #fbece6;
+  --color-sage: #2b6c4a;
+  --color-sage-soft: #e7f2ec;
+  --color-warn: #7d5100;
+  --color-warn-soft: #fbf0d9;
+  --font-sans: var(--font-text), "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: var(--font-cond), "Arial Narrow", var(--font-text), sans-serif;
+  --font-mono: var(--font-num), ui-monospace, Menlo, Consolas, monospace;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
 }
 
-html { background: var(--color-paper); color: var(--color-ink); }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+html { background: #fff; color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-size: 1.0625rem; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: 0; }
 @layer base {
-  :focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid #d18a00; outline-offset: 2px; border-radius: 1px; }
 }
 .tabular { font-variant-numeric: tabular-nums; }
-.card { background: #fff; border: 1px solid var(--color-line); border-radius: 14px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; padding: .55rem 1rem; font-weight: 600; font-size: .92rem; transition: background .15s; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.card { background: #fff; border-top: 1px solid var(--color-line); }
+.figure { border-top: 2px solid var(--color-rule); padding-top: .75rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 2px; padding: .5rem 1rem; min-height: 2.75rem; font-weight: 600; font-size: .95rem; border: 1px solid transparent; transition: background-color .12s, border-color .12s; }
 .btn-primary { background: var(--color-brand); color: #fff; }
-.btn-primary:hover { background: var(--color-brand-dark); }
-.btn-ghost { background: #fff; border: 1px solid var(--color-line); color: var(--color-ink); }
-.btn-ghost:hover { background: var(--color-brand-soft); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.field { width: 100%; border: 1px solid #c3ccd8; border-radius: 8px; padding: .45rem .6rem; background: #fff; font-size: .92rem; }
-.label { display: block; font-size: .78rem; font-weight: 600; color: var(--color-muted); margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .03em; }
+.btn-primary:hover { background: var(--color-brand-dark); text-decoration: underline; text-underline-offset: 3px; }
+.btn-ghost { background: #fff; border-color: #8c96a0; color: var(--color-ink); }
+.btn-ghost:hover { border-color: var(--color-ink); background: var(--color-brand-soft); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.field { width: 100%; border: 1px solid #8c96a0; border-radius: 2px; padding: .5rem .6rem; min-height: 2.75rem; background: #fff; font-size: 1rem; }
+.label { display: block; font-size: .9rem; font-weight: 600; color: var(--color-ink); margin-bottom: .25rem; }
+.link { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--color-brand-dark); text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.print-only { display: none; }
 @media print {
   header, footer, .no-print { display: none !important; }
-  body { background: #fff; }
-  .card { border-color: #bbb; }
+  .print-only { display: block !important; }
+  html, body { background: #fff; font-size: 10.5pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  section, figure, tr { break-inside: avoid; }
 }

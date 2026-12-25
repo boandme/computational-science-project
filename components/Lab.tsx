@@ -58,7 +58,7 @@ export function Lab() {
   return (
     <div className="grid gap-6 lg:grid-cols-4">
       <aside className="space-y-4 lg:col-span-1">
-        <div className="card p-4 space-y-3">
+        <div className="figure space-y-4">
           <div>
             <label className="label" htmlFor="preset">True epidemic</label>
             <select id="preset" className="field" value={preset} onChange={(e) => setPreset(e.target.value as keyof typeof PRESETS)}>
@@ -66,8 +66,8 @@ export function Lab() {
             </select>
           </div>
           <div>
-            <label className="label" htmlFor="noise">Measurement noise (log SD) <span className="tabular normal-case">{noise.toFixed(2)}</span></label>
-            <input id="noise" type="range" min={0} max={0.8} step={0.05} value={noise} onChange={(e) => setNoise(Number(e.target.value))} className="w-full accent-[#0f6e7a]" />
+            <label className="label" htmlFor="noise">Measurement noise (log SD) <span className="num">{noise.toFixed(2)}</span></label>
+            <input id="noise" type="range" min={0} max={0.8} step={0.05} value={noise} onChange={(e) => setNoise(Number(e.target.value))} className="w-full accent-[#1f4e79]" />
           </div>
           <div>
             <label className="label" htmlFor="spw">Samples per week</label>
@@ -82,20 +82,20 @@ export function Lab() {
           <button className="btn btn-ghost w-full" onClick={() => setSeed((s) => s + 1)}>New random noise</button>
         </div>
         {metrics && (
-          <div className="card p-4 text-sm" aria-live="polite">
-            <h2 className="font-semibold">How well did it recover R?</h2>
-            <dl className="mt-2 space-y-1.5 tabular">
-              <div className="flex justify-between"><dt className="text-muted">Mean absolute error</dt><dd className="font-semibold">{metrics.mae.toFixed(3)}</dd></div>
-              <div className="flex justify-between"><dt className="text-muted">Right direction (above/below 1)</dt><dd className="font-semibold">{Math.round(metrics.dir * 100)}%</dd></div>
-              <div className="flex justify-between"><dt className="text-muted">True R inside 90% range</dt><dd className="font-semibold">{Math.round(metrics.cov * 100)}%</dd></div>
+          <div className="figure" aria-live="polite">
+            <h2 className="text-lg">How well did it recover R?</h2>
+            <dl className="mt-2 space-y-1.5">
+              <div className="flex justify-between gap-3"><dt className="text-muted">Mean absolute error</dt><dd className="num font-semibold">{metrics.mae.toFixed(3)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-muted">Right direction (above/below 1)</dt><dd className="num font-semibold">{Math.round(metrics.dir * 100)}%</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-muted">True R inside 90% range</dt><dd className="num font-semibold">{Math.round(metrics.cov * 100)}%</dd></div>
             </dl>
-            <p className="mt-2 text-xs text-muted">Over {metrics.n} settled days. The range reflects measurement noise only, not smoothing bias at sudden changes, so coverage drops near change points.</p>
+            <p className="mt-2 text-sm text-muted">Over {metrics.n} settled days. The range reflects measurement noise only, not smoothing bias at sudden changes, so coverage drops near change points.</p>
           </div>
         )}
       </aside>
       <div className="lg:col-span-3" aria-busy={loading}>
-        {!data && <div className="card p-6 text-muted">Simulating…</div>}
-        {data && !data.result.ok && <div className="card p-6 text-coral">{data.result.error}</div>}
+        {!data && <div className="figure text-muted">Simulating…</div>}
+        {data && !data.result.ok && <div className="figure text-coral">{data.result.error}</div>}
         {data && data.result.ok && <ResultPanel r={data.result} truth={data.truth} />}
       </div>
     </div>

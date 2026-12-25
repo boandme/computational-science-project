@@ -53,9 +53,9 @@ export function Explorer({ initial }: { initial?: string }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-4">
-      <aside className="space-y-4 lg:col-span-1">
-        <div className="card p-4 space-y-3">
-          <div>
+      <aside className="no-print order-last space-y-4 lg:order-none lg:col-span-1">
+        <div className="figure space-y-4">
+          <div className="hidden lg:block">
             <label className="label" htmlFor="site">Treatment plant</label>
             <select id="site" className="field" value={site} onChange={(e) => { setSite(e.target.value); setTo(""); }}>
               {sites.map((s) => (
@@ -63,7 +63,7 @@ export function Explorer({ initial }: { initial?: string }) {
               ))}
             </select>
             {info && (
-              <p className="mt-1 text-xs text-muted tabular">
+              <p className="mt-1 text-sm text-muted tabular">
                 {info.population ? `${info.population.toLocaleString("en-US")} people served · ` : ""}
                 {info.samples} samples, {info.first} to {info.last}
               </p>
@@ -72,7 +72,7 @@ export function Explorer({ initial }: { initial?: string }) {
           <div>
             <label className="label" htmlFor="to">Analyse up to</label>
             <input id="to" type="date" className="field" value={end} min={info?.first} max={info?.last} onChange={(e) => setTo(e.target.value)} />
-            <p className="mt-1 text-xs text-muted">Move this back to replay what the method would have said at the time.</p>
+            <p className="mt-1 text-sm text-muted">Move this back to replay what the method would have said at the time.</p>
           </div>
           <div>
             <label className="label" htmlFor="months">Window</label>
@@ -95,17 +95,37 @@ export function Explorer({ initial }: { initial?: string }) {
             </select>
           </div>
         </div>
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted">
           Data: CDC National Wastewater Surveillance System, public SARS-CoV-2 concentration data (archived September 2025).{" "}
           {info?.normalization === "microbial" ? "This plant's values are normalised to a faecal marker." : "This plant's values are flow- and population-normalised."}
         </p>
       </aside>
-      <div className="space-y-5 lg:col-span-3" aria-busy={loading}>
-        {loading && !res && <div className="card p-6 text-muted">Analysing…</div>}
-        {res && !res.ok && <div role="alert" className="card p-6 text-coral">{res.error}</div>}
+      <div className="space-y-8 lg:col-span-3" aria-busy={loading}>
+        <div className="no-print lg:hidden">
+          <label className="label" htmlFor="site-m">Treatment plant</label>
+          <select id="site-m" className="field" value={site} onChange={(e) => { setSite(e.target.value); setTo(""); }}>
+            {sites.map((s) => (
+              <option key={s.id} value={s.id}>{s.label}</option>
+            ))}
+          </select>
+          <p className="mt-1 text-sm text-muted">Date, window and model settings are below the charts.</p>
+        </div>
+        {loading && !res && <div className="figure text-muted">Analysing…</div>}
+        {res && !res.ok && <div role="alert" className="figure text-coral">{res.error}</div>}
         {res && res.ok && (
           <>
-            <Verdict r={res} />
+            <div className="print-only">
+              <p className="font-head text-2xl font-bold">SewerSignal weekly brief: {info?.label}</p>
+              <p className="text-sm">
+                Printed {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}. Data: CDC National Wastewater
+                Surveillance System (archived September 2025). Estimates are relative; the last ten days are provisional.
+              </p>
+            </div>
+            <Verdict r={res} siteId={site} siteLabel={info?.label} />
+            <div className="no-print flex flex-wrap items-center gap-3">
+              <button className="btn btn-ghost" onClick={() => window.print()}>Print this week&apos;s brief</button>
+              <span className="text-sm text-muted">Prints the call, the last 8 weeks, what to do next and the charts.</span>
+            </div>
             <ResultPanel r={res} />
           </>
         )}
